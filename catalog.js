@@ -268,6 +268,10 @@ function openModal(idx){
   if(!accessible(p)) return;
   stopRewind();
   els.modal.dataset.idx = idx;
+  const categoryIndex = spineCategories.indexOf(p.category);
+  const design = categoryIndex < 0 ? 14 : categoryIndex;
+  els.modal.style.setProperty('--band',spineColors[design]);
+  els.modal.style.setProperty('--print', (design%4*100/3)+'% '+(Math.floor(design/4)*100/3)+'%');
   setupRecord(idx);
   lastFocus = document.activeElement;
   const panel = els.modal.querySelector(".modal__panel");
@@ -288,6 +292,8 @@ function openModal(idx){
   const copyBtn = document.getElementById("m-copy");
   copyBtn._text = p.prompt || ""; copyBtn.textContent = "Копировать промпт"; copyBtn.classList.remove("is-copied");
   els.modal.classList.add("open");
+  panel.scrollTop = 0;
+  document.getElementById("m-prompt").scrollTop = 0;
   els.modal.setAttribute("aria-hidden","false");
   document.body.style.overflow = "hidden";
   els.modal.querySelector(".modal__close").focus();

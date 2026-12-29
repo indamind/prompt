@@ -1,0 +1,46 @@
+#modal{--paper:#f0dfc2;--brass:#ad9271;--rule:#635044;--ink:#f2e4ce;--muted:#cbb59b;--bg:#181414;--line:var(--rule);--accent:#f2c08c}
+#modal .modal__bg{background:#090608d9;backdrop-filter:blur(4px)}
+#modal .modal__panel{border:1px solid #977d62;border-radius:9px;background:linear-gradient(115deg,#2c2321,#191518 65%);box-shadow:inset 0 0 0 4px #151113,inset 0 0 0 5px #75604888,0 22px 85px #000b;scrollbar-color:#826b53 #171416;max-height:92dvh}
+#modal .modal__body{padding:18px;container-type:inline-size}
+#modal .no-media{max-width:760px}
+#modal .record-label{isolation:isolate;overflow:hidden;border:0;border-radius:6px;color:var(--paper);background:#151314 url(assets/rental.webp) center/100% 100% no-repeat;padding:24px 25% 24px 11%;min-height:154px;display:flex;flex-direction:column;justify-content:center}
+.rental-strip{position:absolute;inset:2% auto 2% 2%;width:6%;writing-mode:vertical-rl;display:grid;place-items:center;letter-spacing:.24em;font:bold 16px Georgia,serif;background:var(--band);mix-blend-mode:screen}
+.cover-print{position:absolute;z-index:-1;right:1.5%;top:6%;height:88%;aspect-ratio:1;background:url(assets/rental-art.webp) var(--print)/400% 400%;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.92}
+#modal #m-look{color:#d7bf9f;font:12px var(--mono);letter-spacing:.035em}
+#modal #m-title{color:var(--paper);font-size:clamp(23px,4.7cqw,35px);margin:7px 0 9px;text-shadow:0 2px 6px #000;text-wrap:balance}
+#modal #m-note{font-size:14px;color:#dfcdb6;line-height:1.45}
+#modal .modal__close{top:29px;right:31px;background:#1a1415e8;color:var(--paper);border:1px solid #ae9071;border-radius:50%;width:34px;height:34px}
+#modal .modal__close:hover{background:#704039}
+#modal .tag-group{display:flex;flex-wrap:wrap;align-items:center;margin:15px 6px;gap:8px 14px}
+#modal #tag-title{font:12px var(--mono);color:#cab395;margin:0}
+#modal .modal__tags{margin:0;gap:6px}
+#modal .modal__tags .tag{margin:0;border:1px solid #846d54;color:#e5cfaf;padding:5px 11px;background:#332925;border-radius:2px;font:12px var(--mono)}
+#modal .tag:before{border-color:var(--brass)}
+#modal .tag:hover,#modal .tag:focus-visible{background:#514034;color:#fff4da}
+.insert-meta{margin-top:14px;display:flex;align-items:center;gap:10px;color:#4b3329;background:linear-gradient(105deg,#e1cba7,#f2e4c9 60%,#d1b993);padding:7px 18px;font:600 10px var(--mono);letter-spacing:.14em;border-radius:3px 3px 0 0}
+.insert-meta i{margin-left:auto;width:70px;height:15px;background:repeating-linear-gradient(90deg,#403129 0 2px,transparent 2px 4px,#403129 4px 5px,transparent 5px 6px,#403129 6px 9px,transparent 9px 12px,#403129 12px 13px,transparent 13px 15px)}
+.insert-meta b{font:bold 12px Georgia;letter-spacing:0;border:1px solid;padding:0 4px}
+#modal #m-prompt{margin:0 0 16px;border:1px solid var(--rule);border-top:0;border-radius:0 0 3px 3px;background:#141112;color:#efe5d8;font:15px/1.68 var(--sans);padding:17px 20px;scrollbar-color:#9c8062 #1f1918;overscroll-behavior:contain}
+#modal .record-actions{gap:9px}
+#modal .record-actions button,#modal .mini-action{min-height:44px;border:1px solid #83684e;border-radius:3px;background:#2c2421;color:var(--paper);padding:9px 14px;font:600 14px var(--sans)}
+#modal #m-copy{background:#883e41;border-color:#bc7770;color:#fff1df;flex:1}
+#modal .record-actions button:is(:hover,[aria-pressed=true],[aria-expanded=true]),#modal .mini-action:hover{background:#564130;border-color:#d6b88e}
+#modal #m-copy.is-copied{background:#425544}
+#modal #mix-picker{margin-top:14px;padding:13px 0 0;border-top:1px dashed #876d55}
+#modal #mix-picker label{flex:1 1 155px;min-width:0}
+#modal #mix-picker :is(input,select){width:100%;height:44px}
+#modal #picker-result:empty{display:none}
+#modal :focus-visible{outline:2px solid #edcfa2;outline-offset:2px}
+@container(max-width:510px){
+ #modal .record-label{padding:21px 12% 21px 13%;min-height:145px}
+ .rental-strip{width:8%;font-size:13px}
+ .cover-print{opacity:.42;mask-image:linear-gradient(90deg,transparent 10%,#000)}
+ #modal #m-look{font-size:10px}
+ #modal #m-note{font-size:13px}
+ #modal #m-prompt{font-size:14px;padding:13px;max-height:36dvh}
+ #modal #m-copy{flex:1 0 100%}
+ #modal .record-actions button{flex:1;padding:7px;font-size:12px}
+ .insert-meta{letter-spacing:0;padding:6px 10px}
+ .insert-meta i{width:40px}
+}
+@media(max-width:600px){#modal{padding:6px}#modal .modal__body{padding:11px}#modal .modal__close{top:17px;right:17px}}

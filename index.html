@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Промпты на плёнке · Indamind</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="studio.css">
-<script defer src="prompts.js"></script><script defer src="catalog.js?v=rental1"></script><script defer src="collection.js"></script><script defer src="studio.js?v=original"></script>
+<script defer src="prompts.js"></script><script defer src="catalog.js?v=insert1"></script><script defer src="collection.js"></script><script defer src="studio.js?v=original"></script>
 <link rel="icon" type="image/png" href="./vhs-icon.png">
 <style>
 @media (hover:hover) and (pointer:fine){
@@ -15,6 +15,7 @@ input,textarea{cursor:text}
 }
 </style>
 <link rel="stylesheet" href="rental.css?v=1">
+<link rel="stylesheet" href="insert.css">
 </head>
 <body id="top">
 <a class="skip" href="#catalog">Перейти к записям</a>
@@ -65,11 +66,11 @@ input,textarea{cursor:text}
       <button class="modal__close" type="button" data-close aria-label="Закрыть">✕</button>
       <div class="modal__media" id="m-media"></div>
       <div class="modal__body">
-        <header class="record-label"><p class="modal__look" id="m-look"></p>
+        <header class="record-label"><span class="rental-strip" aria-hidden="true">レンタル</span><span class="cover-print" aria-hidden="true"></span><p class="modal__look" id="m-look"></p>
         <h2 class="modal__title" id="m-title"></h2>
         <p class="modal__note" id="m-note"></p></header>
         <section class="tag-group" id="m-tag-group" aria-labelledby="tag-title"><h3 id="tag-title">Теги записи</h3><ul class="modal__tags" id="m-tags"></ul></section>
-        <pre class="modal__prompt" id="m-prompt"></pre>
+        <div class="insert-meta" aria-hidden="true"><span>INDAMIND &nbsp; / &nbsp; ビデオレンタル</span><i></i><b>VHS</b></div><pre class="modal__prompt" id="m-prompt"></pre>
         <div class="record-actions"><button class="modal__copy" id="m-copy" type="button">Копировать промпт</button><button type="button" id="m-star"></button><button type="button" id="m-mix" aria-expanded="false" aria-controls="mix-picker">＋ В микстейп</button></div>
 <form id="mix-picker" hidden><label>Микстейп<select id="mix-destination"></select></label><label id="new-mix-label">Название<input id="new-mix-name" maxlength="64" placeholder="Мой slow burn"></label><button class="mini-action">Добавить кассету</button></form>
 <p id="picker-result" role="status"></p>
