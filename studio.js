@@ -101,10 +101,10 @@ function loadTape(theme, source, label) {
   const end = deck.querySelector('.slot').getBoundingClientRect();
   if (end.bottom < 0 || end.top > innerHeight) { finish(); return; }
   const start = source.getBoundingClientRect();
-  const width = end.width * .91, height = width * .28;
+  const width = end.width * .91, height = width * 284 / 550;
   const cassette = document.getElementById('moving-tape').cloneNode(true);
   cassette.removeAttribute('id');
-  cassette.className = 'flying-tape';
+  cassette.className = 'flying-tape ' + theme;
   const text = cassette.querySelector('b');
   text.removeAttribute('id');
   text.textContent = label;
@@ -182,3 +182,4 @@ document.getElementById('screen-hit').addEventListener('click',()=>{
   document.getElementById('announce').textContent=take[1];
   sceneTimer=setTimeout(()=>{scene('');osd.textContent=!ejected.hidden?'EJECT ▴':tuning.classList.contains('signal')?'TRACKING ↻':'▶ PLAY';},2050);
 });
+
