@@ -202,6 +202,8 @@ function num(i){ return String(i+1).padStart(2,"0"); }
 
 const COPY_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 
+const spineCategories = ['Автономия юзера','Сюжет и напряжение','Реализм и логика','Антиповтор','Мир и NPC','Персонаж','Отношения','Стиль и язык','Быт и телесность','Объём и детализация','Стили РП','События и рандом','Своя жизнь персонажа','Навыки и компетентность','Сюжет','NSFW 21+'];
+const spineColors = ['#873f48','#415878','#927046','#596244','#80464b','#475d79','#824954','#896846','#376362','#6d5068','#844235','#425971','#825869','#82543f','#565266','#78323c'];
 function cardContent(p, idx){
   const media = p.image ? `<img class="card-image" alt="" loading="lazy" src="${esc(p.image)}">` : '';
   return `<div class="shell-label">
@@ -219,7 +221,13 @@ function card(p, idx){
   el.setAttribute("role","button");
   el.setAttribute("tabindex","0");
   el.setAttribute("aria-label", (p.title||"Запись")+" — открыть");
-  el.innerHTML = cardContent(p, idx);
+  const id = spineCategories.indexOf(p.category);
+  const art = id < 0 ? 14 : id;
+  el.style.setProperty('--band',spineColors[art]);
+  el.style.setProperty('--print', (art%4*100/3)+'% '+(Math.floor(art/4)*100/3)+'%');
+  el.innerHTML = '<span class="spine-mark" aria-hidden="true">VHS</span><span class="spine-art" aria-hidden="true"></span>'+cardContent(p, idx);
+  el.querySelector('h3').title=p.title||'';
+  if((p.title||'').length>24) el.classList.add('long-title');
 
   el.addEventListener("click", ()=> openModal(idx));
   el.addEventListener("keydown", e=>{ if(e.target === el && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); openModal(idx); }});

@@ -1,0 +1,29 @@
+#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(43%,412px)),1fr));gap:13px 15px}
+#grid .card{
+ --label-ink:#f4dfbf;--label-secondary:#d9c8b3;
+ display:block;position:relative;isolation:isolate;container-type:inline-size;
+ width:100%;height:clamp(125px,9vw,146px);padding:0;border:0;border-radius:7px;
+ background:#161315 url(assets/rental.webp) center/100% 100% no-repeat;
+ box-shadow:0 4px 7px #0007;transition:transform .22s ease,box-shadow .22s ease
+}
+#grid .card::before,#grid .card::after,#grid .transport,#grid .card-bottom,#grid .card-image{display:none}
+#grid .spine-mark{
+ position:absolute;inset:2% auto 2% 2.4%;width:7.8%;background:var(--band);
+ display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);
+ font:bold clamp(14px,4cqw,23px)/1 Georgia,serif;color:#f4e3c9;letter-spacing:-.04em;
+ box-shadow:inset 0 0 8px #0004,0 0 2px #000;mix-blend-mode:screen
+}
+#grid .spine-mark:before{content:'';position:absolute;inset:50% auto auto 50%;width:1.04em;height:2.48em;border:1px solid;transform:translate(-50%,-50%)}
+#grid .spine-art{position:absolute;right:1.6%;top:6%;height:88%;aspect-ratio:1;width:auto;background:url(assets/rental-art.webp) var(--print)/400% 400%;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent,#000 43%);opacity:.8;transition:opacity .25s}
+#grid .shell-label{position:absolute;inset:9% 25% 10% 13%;background:none;box-shadow:none;padding:0;border:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#grid .card-head{gap:4px;min-height:28px;flex:none;border:0;padding:0}
+#grid .index,#grid .card-category{font:600 clamp(10px,2.4cqw,13px)/1.1 Georgia,serif;color:var(--label-secondary);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .index{flex:none}
+#grid .card-star,#grid .card__copy{border:0;background:none;color:var(--label-ink);width:28px;height:28px;flex:none;display:grid;place-items:center;font-size:23px;margin:0;padding:0}
+#grid .card-star[aria-pressed=true],#grid .card-head button:hover,#grid .card__copy.is-copied{color:var(--accent)}
+#grid h3{font:700 clamp(18px,4.55cqw,30px)/1.07 var(--serif);letter-spacing:-.035em;margin:2px 0 5px;text-shadow:0 1px 3px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+#grid .long-title h3{font-size:clamp(16px,3.8cqw,23px)}
+#grid .excerpt{font:500 clamp(11px,2.65cqw,15px)/1.35 var(--sans);white-space:nowrap;text-overflow:ellipsis;display:block;margin:0;flex:none}
+@media(hover:hover){#grid .card:hover{transform:translateY(-2px);box-shadow:0 6px 12px #0009}#grid .card:hover .spine-art{opacity:1}}
+@container(max-width:385px){#grid .shell-label{right:18%}#grid .spine-art{width:auto;opacity:.55}#grid .card-head{gap:1px}}
+@media(prefers-reduced-motion:reduce){#grid .card:hover{transform:none}}
