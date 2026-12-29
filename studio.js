@@ -75,6 +75,8 @@ function tune(theme) {
   const ch = channels[theme];
   resetPlayback();
   selected = theme;
+  takeIndex = 0;
+  document.getElementById('screen-hit').hidden = !(theme==='lost' && unlocked);
   document.documentElement.dataset.theme = theme;
   document.getElementById('tv-number').textContent = 'CH ' + ch.number;
   readout.textContent = 'PLAY · ' + ch.number;
@@ -89,6 +91,7 @@ function loadTape(theme, source, label) {
   const turn = ++serial;
   clearTimeout(pauseTimer);
   if (moving) { moving.remove(); moving = null; }
+  document.querySelectorAll('.in-deck,.engaged').forEach(el=>el.classList.remove('in-deck','engaged'));
   deck.classList.remove('loading','haunted');
   const finish = () => {
     if (serial !== turn) return;
@@ -100,28 +103,55 @@ function loadTape(theme, source, label) {
   if (reduced.matches || !Element.prototype.animate) { finish(); return; }
   const end = deck.querySelector('.slot').getBoundingClientRect();
   if (end.bottom < 0 || end.top > innerHeight) { finish(); return; }
-  const start = source.getBoundingClientRect();
-  const width = end.width * .91, height = width * .28;
-  const cassette = document.getElementById('moving-tape').cloneNode(true);
-  cassette.removeAttribute('id');
-  cassette.className = 'flying-tape';
-  const text = cassette.querySelector('b');
-  text.removeAttribute('id');
-  text.textContent = label;
-  cassette.setAttribute('aria-hidden','true');
-  Object.assign(cassette.style,{left:(end.left+(end.width-width)/2)+'px',top:(end.top+(end.height-height)/2)+'px',width:width+'px',height:height+'px'});
-  document.body.append(cassette);
-  moving = cassette;
-  const dx = start.left + start.width/2 - end.left - end.width/2;
-  const dy = start.top + start.height/2 - end.top - end.height/2;
-  readout.textContent = 'LOAD · ' + channels[theme].number;
-  cassette.animate([
-    {transform:'translate('+dx+'px,'+dy+'px) rotate(-5deg) scale(.66)',opacity:.15},
-    {offset:.22,transform:'translate('+dx*.75+'px,'+(dy*.72-12)+'px) rotate(-3deg) scale(.94)',opacity:1},
-    {offset:.68,transform:'translate(0,0) scale(1,.73)',opacity:1},
-    {transform:'translate(0,-2px) scale(.94,.06)',opacity:.1}
-  ],{duration:680,easing:'cubic-bezier(.27,.65,.25,1)',fill:'forwards'});
-  pauseTimer = setTimeout(() => { deck.classList.add('loading'); pauseTimer = setTimeout(finish,260); },420);
+  const station=deck.closest('.station'),slot=deck.querySelector('.slot');
+  if(moving===null) station.querySelectorAll('.in-deck').forEach(el=>el.classList.remove('in-deck'));
+  const box=station.getBoundingClientRect();
+  const original=document.querySelector('[data-tape="'+theme+'"]');
+  const start=original.getBoundingClientRect();
+  const flight=document.createElement('div'),caseEl=document.createElement('div');
+  flight.className='flight';
+  flight.setAttribute('aria-hidden','true');
+  caseEl.className='reel-case';
+  const face=document.createElement('div');
+  face.className='reel-face';
+  const edge=document.createElement('div');
+  edge.className='tape '+theme;
+  edge.innerHTML=original.innerHTML;
+  caseEl.append(face,edge);flight.append(caseEl);
+  const x=start.left+start.width/2-end.left-end.width/2;
+  const y=start.top-end.top;
+  const w=end.width*.96;
+  Object.assign(flight.style,{width:w+'px',height:start.height+'px',left:end.left-box.left+end.width*.02+'px',top:end.top-box.top+'px'});
+  station.append(flight);
+  original.classList.add('in-deck');
+  moving=flight;
+  readout.textContent='LOAD · '+channels[theme].number;
+  const timing={duration:1390,fill:'both'};
+  const frame=(offset,dx,dy,scale,tilt,shade=1)=>({offset,transform:'translate('+dx+'px,'+dy+'px) rotate('+tilt+'deg) scale('+scale+')',filter:'brightness('+shade+')',easing:'cubic-bezier(.3,.04,.24,1)'});
+  const height=end.height/start.height;
+  caseEl.style.transformOrigin='center top';
+  const travel=caseEl.animate([
+    frame(0,x,y,start.width/w,0),
+    frame(.26,x*.82,y*.62,start.width/w*1.1,x>0?4:-4,1.2),
+    frame(.57,0,end.height*1.44,1,0),
+    frame(.69,0,end.height*.95,.99,0),
+    frame(.89,0,-start.height*.12,.97,0,.78),
+    frame(1,0,-start.height*1.02,.96,0,.32)
+  ],timing);
+  face.animate([{transform:'rotateX(90deg)'},{offset:.29,transform:'rotateX(66deg)'},{offset:.57,transform:'rotateX(73deg)'},{offset:.72,transform:'rotateX(79deg)'},{transform:'rotateX(85deg)'}],timing);
+  edge.style.transformOrigin='center top';
+  edge.animate([{transform:'scaleY(1)'},{offset:.28,transform:'scaleY(.9)'},{offset:.57,transform:'scaleY('+height+')'},{transform:'scaleY('+height+')'}],timing);
+  flight.animate([{clipPath:'inset(-200% -500% -500%)'},{offset:.46,clipPath:'inset(-200% -500% -500%)'},{offset:.56,clipPath:'inset(0 -500% -500%)'},{clipPath:'inset(0 -500% -500%)'}],timing);
+  slot.classList.add('engaged');
+  pauseTimer=setTimeout(()=>deck.classList.add('loading'),1160);
+  travel.onfinish=()=>{
+    if(serial!==turn)return;
+    original.classList.remove('in-deck');
+    slot.classList.remove('engaged');
+    finish();
+    if(original.animate)original.animate([{opacity:0},{opacity:1}],{duration:380});
+  };
+
 }
 
 for (const theme of Object.keys(channels)) {
@@ -174,7 +204,7 @@ ejected.addEventListener('click',()=>{
   feedback('Найдена четвёртая кассета · Чужая запись');
 });
 document.getElementById('screen-hit').addEventListener('click',()=>{
-  if(moving || deck.classList.contains('rewinding')) return;
+  if(selected!=='lost' || !unlocked || moving || deck.classList.contains('rewinding')) return;
   clearTimeout(sceneTimer); deck.classList.remove('haunted');
   const takes=[['horn','Поправляет рожок'],['wipe','Протирает стекло'],['dog','Чибончик в кадре']];
   const take=takes[takeIndex++%takes.length]; scene(take[0]);
@@ -182,4 +212,5 @@ document.getElementById('screen-hit').addEventListener('click',()=>{
   document.getElementById('announce').textContent=take[1];
   sceneTimer=setTimeout(()=>{scene('');osd.textContent=!ejected.hidden?'EJECT ▴':tuning.classList.contains('signal')?'TRACKING ↻':'▶ PLAY';},2050);
 });
+
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Промпты на плёнке · Indamind</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="studio.css">
-<script defer src="prompts.js"></script><script defer src="catalog.js?v=insert1"></script><script defer src="collection.js"></script><script defer src="studio.js?v=original"></script>
+<script defer src="prompts.js"></script><script defer src="catalog.js?v=insert1"></script><script defer src="collection.js"></script><script defer src="studio.js?v=tokyo9"></script>
 <link rel="icon" type="image/png" href="./vhs-icon.png">
 <style>
 @media (hover:hover) and (pointer:fine){
@@ -16,32 +16,35 @@ input,textarea{cursor:text}
 </style>
 <link rel="stylesheet" href="rental.css?v=1">
 <link rel="stylesheet" href="insert.css">
-</head>
+<link rel="stylesheet" href="tokyo.css"></head>
 <body id="top">
 <a class="skip" href="#catalog">Перейти к записям</a>
 <header class="topbar"><div class="inner top-inner">
-<a href="#top" class="wordmark" aria-label="Indamind, главная"><svg class="brand-sigil" viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M4 1C3 8 7 11 12 13c-2-4-2-7-1-10 2 7 5 9 5 14 0-5 4-9 5-14 2 4 1 7-1 10 5-2 9-6 8-12 5 9-1 17-8 19l-4 7-4-7C4 18-1 10 4 1Z"/></svg> Indamind<i>.</i></a>
-<nav aria-label="Навигация"><a class="inside" href="#catalog">Каталог</a><a href="https://t.me/your_cai" target="_blank" rel="noopener">Мой канал <b>↗</b></a><a href="https://t.me/indamindbot" target="_blank" rel="noopener">Канал бота <b>↗</b></a><a href="https://indamind.github.io/costumes/" target="_blank" rel="noopener">Гардероб <b>↗</b></a></nav>
+<a href="#top" class="wordmark" aria-label="Indamind, главная"><svg class="brand-sigil" viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M4 1C3 8 7 11 12 13c-2-4-2-7-1-10 2 7 5 9 5 14 0-5 4-9 5-14 2 4 1 7-1 10 5-2 9-6 8-12 5 9-1 17-8 19l-4 7-4-7C4 18-1 10 4 1Z"/></svg><span class="shop-type"><span>Indamind<i>.</i></span><small lang="ja" aria-hidden="true">ビデオレンタル</small></span></a><span class="skyline" aria-hidden="true"></span>
+<nav aria-label="Навигация"><a class="inside" href="#catalog"><small lang="ja" aria-hidden="true">目録</small><span>Каталог</span></a><a href="https://t.me/your_cai" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">私のチャンネル</small><span>Мой канал <b>↗</b></span></a><a href="https://t.me/indamindbot" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">公式チャンネル</small><span>Канал бота <b>↗</b></span></a><a href="https://indamind.github.io/costumes/" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">衣装室</small><span>Гардероб <b>↗</b></span></a></nav>
 </div></header>
 <main>
 <section class="stage"><div class="inner stage-inner">
-<div class="intro"><p class="eyebrow"><span class="lamp"></span> АВТОРСКИЙ ВИДЕОАРХИВ</p>
-<h1>Промпты<br><em>на плёнке<span>.</span></em></h1>
-<p class="intro-text">Коллекция Indamind для ролевых историй. Характеры, диалоги и сюжетные повороты — в одной видеотеке.</p>
+<div class="intro"><p class="eyebrow"><span class="lamp"></span> INDAMIND　•　ビデオレンタル</p>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="title-ink" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  5 0 0 0 -0.51"/>
+</filter></defs></svg><h1 class="rental-title"><span class="sr">Промпты на плёнке</span></h1>
+<p class="intro-text">Коллекция Indamind для ролевых историй.</p>
 <div class="hero-actions"><a class="cta" href="#catalog">Открыть каталог <span>↓</span></a><button type="button" class="text-btn" id="random">Случайный промпт <span>⤨</span></button></div>
 </div>
-<div class="station">
+<div class="station"><div class="fx light"></div><div class="fx shine"></div><div class="fx sign"></div><canvas class="fx rain" width="176" height="580" aria-hidden="true"></canvas><div class="fx wet-glass"></div>
 <div class="set" id="set">
-<div class="monitor"><div class="bezel"><div class="glass" ><div class="picture"></div><button id="screen-hit" type="button" aria-label="Показать дубль с маскотом" title="Показать другой дубль"></button><span id="tv-ticker" hidden></span><div class="afterimage"></div><div class="scan"></div><div class="tracking"></div><div class="noise"></div><div class="osd"><span>▶ PLAY</span><span id="tv-number">CH 01</span></div></div></div>
-<div class="side-panel"><div class="vent"></div><button class="dial" id="tuning" type="button" aria-label="Настроить трекинг" title="Настроить трекинг"></button><div class="dial small"></div><i class="led"></i></div></div>
+<div class="monitor"><div class="bezel"><div class="glass" ><div class="picture"></div><button hidden id="screen-hit" type="button" aria-label="Показать следующий дубль" title="Показать другой дубль"></button><span id="tv-ticker" hidden></span><div class="afterimage"></div><div class="scan"></div><div class="tracking"></div><div class="noise"></div><div class="osd"><span>▶ PLAY</span><span id="tv-number">CH 01</span></div></div></div>
+<div class="side-panel"><div class="vent"></div><button class="dial" id="tuning" type="button" aria-label="Настроить трекинг" title="Настроить трекинг"></button><button class="dial small" type="button" aria-label="Следующий канал" title="Следующий канал"></button><i class="led"></i></div></div>
 <div class="deck"><div class="deck-face"><div class="slot"><button id="ejected" type="button" hidden>Вставить кассету ↵</button><div id="moving-tape"><i></i><b id="cassette-label">Малиновый эфир</b><i></i></div></div><div class="readout" id="readout">PLAY · 01</div></div>
 <div class="hardware"><span>INDAMIND <b>Hi-Fi Stereo</b></span><i></i><i></i><i></i><i></i></div></div>
 </div>
 <div class="tape-picker" role="group" aria-label="Кассеты оформления"><p class="tape-heading">Кассеты оформления</p><div class="tapes">
-<button class="tape rouge" data-tape="rouge" aria-pressed="true"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">A / 01</span><strong>Малиновый эфир</strong></button>
-<button class="tape lune" data-tape="lune" aria-pressed="false"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">B / 02</span><strong>Лунная запись</strong></button>
-<button class="tape ghost" data-tape="ghost" aria-pressed="false"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">C / 03</span><strong>Мёртвый канал</strong></button>
-<button hidden class="tape lost" data-tape="lost" aria-pressed="false"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">D / 04</span><strong>Чужая запись</strong></button></div></div><span id="announce" class="sr" role="status"></span>
+<button class="tape rouge" data-tape="rouge" aria-pressed="true"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">A / 01</span><strong>Малиновый<br>эфир</strong></button>
+<button class="tape lune" data-tape="lune" aria-pressed="false"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">B / 02</span><strong>Лунная<br>запись</strong></button>
+<button class="tape ghost" data-tape="ghost" aria-pressed="false"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">C / 03</span><strong>Мёртвый<br>канал</strong></button>
+<button hidden class="tape lost" data-tape="lost" aria-pressed="false"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">D / 04</span><strong>Чужая<br>запись</strong></button></div></div><span id="announce" class="sr" role="status"></span>
 </div>
 </div></section>
 <section class="library inner" id="catalog" aria-labelledby="catalog-title">
@@ -51,10 +54,11 @@ input,textarea{cursor:text}
 <div id="personal" hidden></div><div class="shelf"><aside class="filters"><h3>Категории</h3><button type="button" id="filter-toggle" aria-expanded="false" aria-controls="chips">Категория: <span>Все</span> <b>⌄</b></button><div id="chips" aria-label="Категории"></div></aside>
 <div class="results"><div class="result-head"><span id="section-label">Все записи</span><span>Найдено: <b id="count" aria-live="polite">0</b></span></div>
 <section id="nsfwgate" aria-labelledby="gate-title" hidden>
-  <div class="case-art" aria-hidden="true"><div class="sealed-case"><span class="case-imprint">INDAMIND</span><b>21+</b><i class="security-band"></i></div></div>
-  <div class="gate-content"><h3 id="gate-title">Закрытая кассета</h3>
-  <p>Эти записи доступны с 21 года. Подтверди возраст, чтобы открыть раздел.</p>
-  <div class="gate-actions"><button type="button" class="cta" id="nsfwyes">Мне есть 21 · Открыть</button><button type="button" class="gate-back" id="nsfwno">Вернуться в каталог</button></div></div>
+  <div class="gate-content">
+    <div class="backroom-mark" aria-hidden="true">INDAMIND　✦　限定 VHS</div>
+    <h3 id="gate-title">Закрытая секция</h3>
+    <p>За шторой — записи для тех, кому уже исполнился 21 год.</p>
+  <div class="gate-actions"><button type="button" class="cta" id="nsfwyes">Мне есть 21 · Войти</button><button type="button" class="gate-back" id="nsfwno">Вернуться в каталог</button></div></div>
 </section>
 <button type="button" id="tag-filter" hidden>Тег · <span></span> <b aria-hidden="true">×</b></button>
 <div class="grid" id="grid"></div><p id="empty" hidden>По этому запросу ничего не нашлось. Попробуй другое слово или сбрось фильтры.</p><div id="pager" class="pager"></div>
@@ -92,5 +96,6 @@ input,textarea{cursor:text}
     (function loop(){ gx+=(mx-gx)*0.18; gy+=(my-gy)*0.18; glow.style.left=gx+'px'; glow.style.top=gy+'px'; requestAnimationFrame(loop); })();
   })();
   </script>
-</body></html>
+<script defer src="tokyo.js"></script></body></html>
+
 
