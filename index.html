@@ -34,8 +34,106 @@ header.topbar a:hover :is(.shop-type>span,small),header.topbar nav a:hover span{
 }
 }
 </style>
-</head>
-<body id="top">
+<style>
+body{--span:min(1140px,96vw);--edge:#8c7157}
+main{padding:18px 0 42px;background:linear-gradient(90deg,#09040398,transparent 30%,transparent 70%,#09040398),linear-gradient(#0b050476,#10070738 500px,#09040291),url(assets/deck/walnut.webp) center top/max(1200px,100%) auto}
+.topbar .top-inner{width:var(--span);max-width:1140px}
+@media(min-width:781px){.topbar .top-inner{min-height:68px}.topbar .skyline{height:68px}.topbar .wordmark{font-size:clamp(24px,2.4vw,32px)}.topbar nav a,.topbar nav .inside{font-size:clamp(13px,1.3vw,16px);padding-inline:clamp(9px,1.3vw,21px)}}
+main .stage,main .walnut-table{width:var(--span);margin:auto}
+main .stage{border:0;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px #71513c,0 6px 26px #000b}
+main .walnut-table{background:none;box-shadow:none;padding:0}
+main .walnut-table #catalog{width:100%;margin:0;border-radius:0 0 12px 12px}
+main .walnut-table:before{display:none}
+main .stage .station{mask-image:none}
+main .stage-inner{width:100%;margin:0;container-type:inline-size}
+@media(min-width:781px){
+main .stage .intro{left:4%;width:46%}
+main .stage .intro h1.rental-title{width:76%;margin:.9cqw 0 .6cqw -.7cqw}
+main .stage .intro-text{font-size:clamp(13px,1.3cqw,16px);margin-bottom:1.55cqw}
+main .stage .eyebrow{font-size:clamp(10px,1cqw,14px);margin:0}
+main .stage .hero-actions{gap:1.65cqw}
+main .stage .hero-actions>*{font-size:clamp(12px,1.22cqw,16px);gap:.72cqw}
+main .stage .cta{padding:.91cqw 1.48cqw}
+}
+body[data-layout="table"] main{padding-top:0;background:radial-gradient(ellipse 60% 540px at 62% 5%,color-mix(in srgb,var(--spill) 20%,transparent),transparent),linear-gradient(#0b0607 0,#110807ad 390px,#13090540 540px,#0b060687),url(assets/deck/walnut.webp) center top/max(1250px,100%) auto}
+body[data-layout="table"] main .stage{box-shadow:none;border-radius:0;background:transparent}
+body[data-layout="table"] main .stage .station{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 98%,transparent)}
+body[data-layout="table"] main .walnut-table{padding-top:10px}
+body[data-layout="table"] main .walnut-table #catalog{border:0;background:none;box-shadow:none;padding:0}
+body[data-layout="table"] main #catalog .fascia{background:#24201e url(assets/deck/metal.webp) center top/1150px auto;border-radius:10px;box-shadow:0 0 0 2px #66594f,inset 0 0 7px #000,0 7px 12px #080301cf}
+body[data-layout="table"] main #catalog .shelf:not([hidden]){margin:0;border:0;padding-top:20px}
+body[data-layout="table"] main #catalog .filters{background:#160f0dea}
+body[data-layout="table"] main #catalog #personal{margin-top:20px}
+@media(max-width:780px){
+body{--span:96vw}main{padding-top:6px}
+main .stage .intro{padding:12px 6px}
+main .stage .eyebrow{display:none}
+main .stage .intro h1.rental-title{width:min(69%,310px);margin:6px auto}
+main .stage .intro-text{font-size:13px;margin:6px auto 10px}
+main .stage .hero-actions>*{font-size:12px;gap:4px}
+main .stage .cta{padding:9px}
+main .stage .station{width:152%;margin-left:-52%}
+main .stage .tape-picker{width:62%;left:36%;top:83%}
+main .stage .tape{height:6.5cqw}
+main .stage .tape strong{font-size:clamp(10px,2.1cqw,15px)}
+}
+/* Diffuse reflected light outside the photo. The foreground stays sharp. */
+body[data-layout="table"] main .stage{overflow:visible;isolation:isolate}
+body[data-layout="table"] main .stage:before{display:none}
+body[data-layout="table"] main .stage-inner:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 10% 70% at 96% 47%,color-mix(in srgb,var(--spill) 30%,transparent),transparent),
+ radial-gradient(ellipse 14% 12% at 44% 91%,color-mix(in srgb,var(--spill) 32%,transparent),transparent),
+ linear-gradient(90deg,#090405 0%,#0b0506 35%,#170b0d 80%,#150c10);
+ filter:blur(30px);opacity:.85;
+}
+body[data-layout="table"] main .stage .station{
+ mask-image:linear-gradient(90deg,transparent 0%,#0001 3%,#0008 9%,#000e 15%,#000 22%,#000 93%,#000f 95%,#000d 97%,#0005 99%,transparent 100%),
+ linear-gradient(180deg,#000 0%,#000 88%,#000e 92%,#0007 96%,transparent 100%),
+ linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),
+ linear-gradient(to bottom,#000 78%,transparent);
+ mask-size:100% 100%,100% 100%,54% 16%,100% 16%;
+ mask-position:center,center,95% 100%,center bottom;
+ mask-repeat:no-repeat;
+ mask-composite:intersect,add,intersect;
+}
+body[data-layout="table"] main .walnut-table{padding-top:16px}
+body[data-layout="table"] main .walnut-table:before{
+ display:block;top:-30px;height:70px;
+ background:radial-gradient(ellipse 10% 80% at 44% 0%,color-mix(in srgb,var(--spill) 19%,transparent),transparent),
+ radial-gradient(ellipse 8% 65% at 96% 0%,color-mix(in srgb,var(--spill) 16%,transparent),transparent);
+ filter:blur(8px)
+}
+@media(max-width:780px){
+ body[data-layout="table"] main .stage{overflow:hidden}
+ body[data-layout="table"] main .stage .station{
+ mask-image:linear-gradient(90deg,transparent 34.21%,#000 40%,#000 96%,transparent),
+ linear-gradient(180deg,transparent,#000 10%,#000 94%,transparent 100%);
+ mask-size:100% 100%;mask-position:center;mask-composite:intersect
+ }
+}
+main .stage .intro .hero-actions a.cta{
+ position:relative;box-sizing:border-box;isolation:isolate;white-space:nowrap;
+ padding:1.04em 1.16em .76em;gap:.78em;line-height:1.08;
+ border-radius:5px;border:1px solid #110e0c;
+ background:repeating-linear-gradient(0deg,#ffecd807 0 1px,transparent 1px 3px),linear-gradient(180deg,#ffffff1e,transparent 30%,#0001 76%,#0005),linear-gradient(98deg,#302b28,#48413c 42%,#35302d);
+ color:#f6e1bf;text-shadow:0 -1px 1px #080604,0 1px #ffffff18;
+ box-shadow:inset 0 1px #e6d3b5aa,inset 1px 0 #ffffff28,inset -1px -2px 1px #0008,0 3px #201914,0 4px 2px #000,0 1px 0 3px #090706,0 1px 0 4px #796756,0 6px 9px #0009;
+ transition:transform .11s ease,filter .18s ease,box-shadow .11s ease
+}
+main .stage .intro .hero-actions a.cta:before{
+ content:"";position:absolute;top:10%;left:44%;width:12%;height:8%;border-radius:3px;
+ background:linear-gradient(#fff7,transparent 56%),var(--spill);
+ box-shadow:0 0 0 1px #120e0c,0 1px 0 1px #fff3,0 0 7px var(--spill)
+}
+main .stage .intro .hero-actions a.cta span{color:#e6c6a0;font:inherit}
+main .stage .intro .hero-actions a.cta:hover{filter:brightness(1.16)}
+main .stage .intro .hero-actions a.cta:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #0009,0 0 0 3px #090706,0 0 0 4px #796756}
+main .stage .intro .hero-actions a.cta:focus-visible{outline:2px solid var(--spill);outline-offset:6px}
+@media(max-width:780px){main .stage .intro .hero-actions a.cta{min-height:42px;padding-inline:.86em;gap:.48em}}
+@media(prefers-reduced-motion:reduce){main .stage .intro .hero-actions a.cta{transition:none}}
+</style></head>
+<body id="top" data-layout="table">
 <a class="skip" href="#catalog">Перейти к записям</a>
 <header class="topbar"><div class="inner top-inner">
 <a href="#top" class="wordmark" aria-label="Indamind, главная"><svg class="brand-sigil" viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M4 1C3 8 7 11 12 13c-2-4-2-7-1-10 2 7 5 9 5 14 0-5 4-9 5-14 2 4 1 7-1 10 5-2 9-6 8-12 5 9-1 17-8 19l-4 7-4-7C4 18-1 10 4 1Z"/></svg><span class="shop-type"><span>Indamind<i>.</i></span><small lang="ja" aria-hidden="true">ビデオレンタル</small></span></a><span class="skyline" aria-hidden="true"></span>
