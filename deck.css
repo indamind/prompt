@@ -120,3 +120,50 @@
 .shop-footer .shop-type small{letter-spacing:.1em;font-size:8px}
 .shop-footer .skyline{overflow:hidden}
 }
+
+/* Light reflected by the original room photograph, behind the controls. */
+@property --spill {syntax:"<color>";inherits:true;initial-value:#ff477f}
+:root{--spill:#ff477f;--key:#872c46;--glass:#ffd2df;transition:--spill .7s ease}
+:root[data-theme=lune]{--spill:#aa91ff;--key:#52467c;--glass:#e2d9ff}
+:root[data-theme=ghost]{--spill:#50e6ac;--key:#215c51;--glass:#c7fce6}
+:root[data-theme=lost]{--spill:#ffa449;--key:#884523;--glass:#ffe0b0}
+.stage .station::before,.stage .station::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:var(--spill);transition:background-color .65s ease
+}
+.stage .station::before{
+ mix-blend-mode:color;
+ mask-image:
+ radial-gradient(ellipse 5.7% 2.8% at 39.55% 12.9%,#000 60%,transparent),
+ radial-gradient(ellipse 15% 58% at 41% 25%,#0009,transparent),
+ radial-gradient(ellipse 19% 34% at 51% 66%,#0007,transparent),
+ radial-gradient(ellipse 39% 16% at 67% 9%,#0009,transparent),
+ radial-gradient(ellipse 10% 47% at 87% 35%,#0009,transparent),
+ radial-gradient(ellipse 1.65% 3.8% at 85.88% 56.15%,black 37%,transparent),
+ radial-gradient(ellipse 31% 17% at 69% 59%,#0008,transparent),
+ radial-gradient(ellipse 5.8% 30% at 43.5% 94%,black 13%,transparent),
+ linear-gradient(transparent 77%,#0009 91%,#0007)
+}
+.stage .station::after{
+ mix-blend-mode:screen;
+ mask-image:
+ radial-gradient(ellipse 6% 3% at 39.55% 13%,#0007,transparent),
+ radial-gradient(ellipse 12% 41% at 40% 15%,#0002,transparent),
+ radial-gradient(ellipse 27% 28% at 70% 37%,#0003,transparent),
+ radial-gradient(ellipse 12% 46% at 92% 23%,#0002,transparent),
+ radial-gradient(ellipse 20% 5% at 70% 81%,#0002,transparent),
+ radial-gradient(ellipse 28% 7% at 22% 87%,#0001,transparent)
+}
+.stage .light{background:radial-gradient(ellipse 28% 4% at 50% 4%,#fff5de99,transparent),radial-gradient(ellipse 44% 88% at 50% 8%,color-mix(in srgb,var(--spill) 30%,transparent),transparent)}
+.stage .shine{background:radial-gradient(ellipse 19% 60% at 47% 54%,color-mix(in srgb,var(--spill) 40%,transparent),transparent)}
+.stage .glass:after{background:radial-gradient(ellipse 10% 3% at 54% 2%,var(--glass),transparent),linear-gradient(137deg,#fff1,transparent 35%);box-shadow:inset 0 0 1.5cqw #060306,inset 0 0 .45cqw color-mix(in srgb,var(--spill) 27%,transparent)}
+.stage .dial:after{background:var(--glass);box-shadow:0 0 .26cqw var(--spill);transition:background-color .6s,box-shadow .6s}
+.stage .hero-actions .cta{background:var(--key);border-color:var(--glass);box-shadow:inset 0 0 0 3px var(--key),inset 0 0 0 4px color-mix(in srgb,var(--glass) 72%,transparent),0 4px 24px color-mix(in srgb,var(--spill) 14%,transparent);transition:background-color .6s,border-color .6s,box-shadow .6s,filter .2s}
+.stage .hero-actions .cta:hover{filter:brightness(1.16)}
+.stage .intro h1.rental-title{filter:url(#title-ink) drop-shadow(0 0 .65vw color-mix(in srgb,var(--spill) 13%,transparent))}
+.topbar .wordmark i{color:var(--spill)}
+.topbar .brand-sigil{box-shadow:inset 0 0 1em color-mix(in srgb,var(--spill) 38%,transparent),0 0 14px color-mix(in srgb,var(--spill) 21%,transparent)}
+.walnut-table{position:relative;isolation:isolate}
+.walnut-table:before{content:"";position:absolute;inset:0 0 auto;height:min(27vw,400px);background:radial-gradient(ellipse 11% 85% at 94% 0%,color-mix(in srgb,var(--spill) 22%,transparent),transparent),radial-gradient(ellipse 28% 90% at 41% 0%,color-mix(in srgb,var(--spill) 12%,transparent),transparent);pointer-events:none;mix-blend-mode:screen;z-index:-1}
+@media(max-width:780px){.stage{background:radial-gradient(ellipse at 74% 69%,color-mix(in srgb,var(--spill) 12%,#0b0607),#0b0607 75%)}}
+@media(prefers-reduced-motion:reduce){:root,.stage .station::before,.stage .station::after,.stage .hero-actions .cta,.stage .dial:after{transition:none}}
