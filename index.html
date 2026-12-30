@@ -17,7 +17,24 @@ input,textarea{cursor:text}
 <link rel="stylesheet" href="rental.css?v=1">
 <link rel="stylesheet" href="insert.css">
 <link rel="stylesheet" href="tokyo.css"><link rel="stylesheet" href="deck.css?v=c4f8670">
-<script defer src="deck.js"></script></head>
+<script defer src="deck.js"></script><style>
+/* Brief tracking interference, confined to header lettering */
+header.topbar nav a span,header.topbar .shop-type>span{display:inline-block;position:relative}
+@media (prefers-reduced-motion:no-preference){
+header.topbar a:focus-visible :is(.shop-type>span,small),header.topbar nav a:focus-visible span{animation:tvTrace .42s steps(1,end) 1}
+@media (hover:hover){
+header.topbar a:hover :is(.shop-type>span,small),header.topbar nav a:hover span{animation:tvTrace .42s steps(1,end) 1}
+}
+@keyframes tvTrace{
+0%,32%,64%,100%{transform:none;clip-path:none}
+7%,43%{transform:skewX(-7deg);text-shadow:2px 0 #ff466b,-2px 0 #65ede9;clip-path:polygon(0 0,100% 0,100% 38%,0 38%,0 45%,100% 45%,100% 100%,0 100%)}
+15%,54%{transform:translateX(1px) skewX(4deg);text-shadow:-3px 0 #ff6684,2px 0 #57ddd5;clip-path:polygon(0 0,100% 0,100% 68%,0 68%,0 74%,100% 74%,100% 100%,0 100%)}
+24%,73%{transform:translateX(-1px);text-shadow:1px -1px #ff708b,-1px 1px #73dfef}
+85%{transform:none;text-shadow:1px 0 #cf7c68}
+}
+}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#catalog">Перейти к записям</a>
 <header class="topbar"><div class="inner top-inner">
