@@ -16,12 +16,13 @@ input,textarea{cursor:text}
 </style>
 <link rel="stylesheet" href="rental.css?v=1">
 <link rel="stylesheet" href="insert.css">
-<link rel="stylesheet" href="tokyo.css"></head>
+<link rel="stylesheet" href="tokyo.css"><link rel="stylesheet" href="deck.css">
+<script defer src="deck.js"></script></head>
 <body id="top">
 <a class="skip" href="#catalog">Перейти к записям</a>
 <header class="topbar"><div class="inner top-inner">
 <a href="#top" class="wordmark" aria-label="Indamind, главная"><svg class="brand-sigil" viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M4 1C3 8 7 11 12 13c-2-4-2-7-1-10 2 7 5 9 5 14 0-5 4-9 5-14 2 4 1 7-1 10 5-2 9-6 8-12 5 9-1 17-8 19l-4 7-4-7C4 18-1 10 4 1Z"/></svg><span class="shop-type"><span>Indamind<i>.</i></span><small lang="ja" aria-hidden="true">ビデオレンタル</small></span></a><span class="skyline" aria-hidden="true"></span>
-<nav aria-label="Навигация"><a class="inside" href="#catalog"><small lang="ja" aria-hidden="true">目録</small><span>Каталог</span></a><a href="https://t.me/your_cai" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">私のチャンネル</small><span>Мой канал <b>↗</b></span></a><a href="https://t.me/indamindbot" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">公式チャンネル</small><span>Канал бота <b>↗</b></span></a><a href="https://indamind.github.io/costumes/" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">衣装室</small><span>Гардероб <b>↗</b></span></a></nav>
+<nav aria-label="Навигация"><a class="inside" href="#catalog"><small lang="ja" aria-hidden="true">目録</small><span>Каталог</span></a><a href="https://t.me/your_cai" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">私のチャンネル</small><span>Мой канал</span></a><a href="https://t.me/indamindbot" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">公式チャンネル</small><span>Канал бота</span></a><a href="https://indamind.github.io/costumes/" target="_blank" rel="noopener"><small lang="ja" aria-hidden="true">衣装室</small><span>Гардероб</span></a></nav>
 </div></header>
 <main>
 <section class="stage"><div class="inner stage-inner">
@@ -47,11 +48,11 @@ input,textarea{cursor:text}
 <button hidden class="tape lost" data-tape="lost" aria-pressed="false"><span class="spools" aria-hidden="true"><i></i><i></i></span><span class="tape-code">D / 04</span><strong>Чужая<br>запись</strong></button></div></div><span id="announce" class="sr" role="status"></span>
 </div>
 </div></section>
-<section class="library inner" id="catalog" aria-labelledby="catalog-title">
-<div class="lib-head"><h2 id="catalog-title">Каталог <em>записей</em></h2>
-<div class="searchbar"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Поиск по архиву" aria-label="Поиск по названию, тегам и тексту"></label><button id="clear" type="button">Сбросить</button></div></div>
+<div class="walnut-table"><section class="library inner" id="catalog" aria-labelledby="catalog-title">
+<div class="fascia"><h2 id="catalog-title">Каталог <em>записей</em></h2>
+<div class="searchbar"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Поиск по архиву" aria-label="Поиск по названию, тегам и тексту"></label><button id="clear" type="button" aria-label="Сбросить поиск и фильтры" title="Сбросить">Сбросить</button></div>
 <div class="library-views" role="group" aria-label="Разделы видеотеки"><button data-view="catalogue" aria-pressed="true">Каталог</button><button data-view="stars" aria-pressed="false">Мои кассеты <span id="stars-count">0</span></button><button data-view="mixes" aria-pressed="false">Микстейпы</button></div>
-<div id="personal" hidden></div><div class="shelf"><aside class="filters"><h3>Категории</h3><button type="button" id="filter-toggle" aria-expanded="false" aria-controls="chips">Категория: <span>Все</span> <b>⌄</b></button><div id="chips" aria-label="Категории"></div></aside>
+<div class="meter"><span>Найдено</span><b>76</b></div></div><div id="personal" hidden></div><div class="shelf"><aside class="filters"><h3>Категории</h3><button type="button" id="filter-toggle" aria-expanded="false" aria-controls="chips">Категория: <span>Все</span> <b>⌄</b></button><div id="chips" aria-label="Категории"></div></aside>
 <div class="results"><div class="result-head"><span id="section-label">Все записи</span><span>Найдено: <b id="count" aria-live="polite">0</b></span></div>
 <section id="nsfwgate" aria-labelledby="gate-title" hidden>
   <div class="gate-content">
@@ -63,7 +64,8 @@ input,textarea{cursor:text}
 <button type="button" id="tag-filter" hidden>Тег · <span></span> <b aria-hidden="true">×</b></button>
 <div class="grid" id="grid"></div><p id="empty" hidden>По этому запросу ничего не нашлось. Попробуй другое слово или сбрось фильтры.</p><div id="pager" class="pager"></div>
 </div></div></section>
-</main><footer class="footer inner"><a class="wordmark" href="#top">Indamind<i>.</i></a><a href="https://indamindai.com/">Indamind AI ↗</a></footer>
+</div></main><footer class="topbar shop-footer"><div class="inner top-inner"><a href="#top" class="wordmark" aria-label="Indamind, главная"><svg class="brand-sigil" viewBox="0 0 32 28" aria-hidden="true"><path fill="currentColor" d="M4 1C3 8 7 11 12 13c-2-4-2-7-1-10 2 7 5 9 5 14 0-5 4-9 5-14 2 4 1 7-1 10 5-2 9-6 8-12 5 9-1 17-8 19l-4 7-4-7C4 18-1 10 4 1Z"/></svg><span class="shop-type"><span>Indamind<i>.</i></span><small lang="ja" aria-hidden="true">ビデオレンタル</small></span></a><span class="skyline" aria-hidden="true"></span>
+<nav aria-label="Сайт Indamind"><a class="inside" href="https://indamindai.com/"><small lang="ja" aria-hidden="true">公式サイト</small><span>Indamind AI</span></a></nav></div></footer>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
     <div class="modal__bg" data-close></div>
     <div class="modal__panel">
